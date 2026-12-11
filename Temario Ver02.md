@@ -1,0 +1,44 @@
+# Programación Web Avanzada
+- **Objetivo General de la Asignatura**<br>
+- Desarrollar aplicaciones web Full-Stack interactivas y de alto rendimiento, integrando patrones modernos de React con TypeScript, servicios asíncronos en Python, gráficos 3D acelerados por hardware y experiencias inmersivas de computación espacial (WebXR) con sincronización multiusuario en tiempo real sobre una red local segura.
+- **Unidad 1: Arquitectura Frontend Avanzada en React**
+  - **Objetivo:** Evolucionar del desarrollo básico en React hacia arquitecturas tipadas, modulares y optimizadas mediante patrones funcionales y gestión de estado global para entornos sin conexión a internet.
+  - **1.1. Tipado Estricto con TypeScript en React:** Definición de interfaces para props, estados, eventos y contratos de datos JSON.
+  - **1.2. Patrones Funcionales y Optimización:** Composición de componentes, diseño de Custom Hooks reutilizables y control de renderizado (useMemo, useCallback, useRef).
+  - **1.3. Gestión de Estado Global:** Implementación de almacenes desacoplados con Zustand para sincronizar la interfaz 2D con motores gráficos externos sin re-renderizados innecesarios.
+  - **1.4. Entorno de Construcción Offline:** Configuración de empaquetadores (Vite) con rutas relativas y empaquetado de activos locales sin dependencias de redes de distribución de contenido (CDNs) externas.
+- **Unidad 2: Infraestructura de Red Local, Backend con FastAPI y Criptografía**
+  - **Objetivo:** Consolidar la topología de red local aislada y construir APIs RESTful documentadas en Python, comprendiendo la generación de certificados TLS/SSL vinculados a la IP fija y la manipulación del ciclo petición-respuesta HTTP mediante middlewares.
+  - **2.1. Configuración Avanzada de Red Local para Entornos Inmersivos**
+    - Topología de intranet aislada (air-gapped sin salida WAN) sobre la reserva DHCP estática configurada en el router inalámbrico.
+    - Desactivación del aislamiento de clientes (AP Isolation) para habilitar la comunicación bidireccional directa entre el servidor local y los visores autónomos.
+    - Optimización de bandas inalámbricas (5 GHz / 6 GHz) y ancho de canal para minimizar la latencia y pérdida de paquetes.
+  - **2.2. Arquitectura RESTful con FastAPI:** Creación de endpoints asíncronos, validación de datos con modelos orientados a objetos (Pydantic) y documentación interactiva OpenAPI.
+  - **2.3. Políticas de Red y Persistencia Ligera:** Configuración de CORS para redes locales, gestión de sesiones y persistencia de datos con SQLite + SQLAlchemy.
+  - **2.4. Criptografía Local y Middlewares HTTP en el Servidor de Despliegue:**
+    - Generación programática de certificados SSL autofirmados en Python y configuración de extensiones SAN (Subject Alternative Name) vinculadas a la IP fija del servidor, exigidas por los navegadores de visores inmersivos.
+    - Funcionamiento de Middlewares HTTP: interceptación de respuestas HTML, inyección automática y local de Eruda (sin modificar el código fuente del cliente) para depurar vistas 2D en el navegador del visor, y recálculo de encabezados (Content-Length).
+    - Seguridad de archivos estáticos: aislamiento de directorios para proteger llaves privadas (.key) y código fuente del servidor.
+- **Unidad 3: Gráficos 3D en el Navegador con Babylon.jsUnidad 3: Gráficos 3D en el Navegador con Babylon.js**
+  - Objetivo: Implementar escenas 3D interactivas aceleradas por hardware dentro del navegador, aplicando una arquitectura híbrida entre React funcional y Programación Orientada a Objetos (POO) en TypeScript.
+  - **3.1. Fundamentos de WebGL y Motores 3D:** Conceptos de Motor (Engine), Escena (Scene), cámaras, sistemas de coordenadas, iluminación y materiales PBR (Physically Based Rendering).
+  - **3.2. Arquitectura Híbrida (React Funcional + POO en TypeScript):** Integración nativa mediante hooks especializados, encapsulando la lógica 3D en clases gestoras de escena y entidades interactivas, gestionando adecuadamente la liberación de memoria (disposal).
+  - **3.3. Activos 3D y Físicas:** Importación de modelos optimizados en formato .glTF / .glb almacenados localmente, animaciones, detección de colisiones e intersección de rayos (Raycasting).
+  - **3.4. Comunicación Bidireccional:** Sincronización de eventos 3D con el estado global de React y almacenamiento de métricas o configuraciones en el servidor FastAPI.
+- **Unidad 4: Computación Espacial y WebXR en Visores Autónomos**
+-  **Objetivo:** Transformar aplicaciones web 3D en experiencias inmersivas de Realidad Virtual y Realidad Mixta sobre visores autónomos (HMD), aplicando técnicas de depuración remota sin cables cuando el entorno 2D deja de estar visible.
+-  **4.1. El Estándar WebXR:** Configuración de sesiones inmersivas de Realidad Virtual (immersive-vr) y experiencias de Realidad Mixta con cámara de entorno real (immersive-ar).
+-  **4.2. Flujo de Trabajo y Despliegue en Intranet:** Pruebas rápidas en estación de trabajo con emulador WebXR y despliegue continuo hacia el servidor local a través de la red inalámbrica dedicada.
+-  **4.3. Interacción Espacial:** Soporte de controladores espaciales, seguimiento de manos (Hand Tracking), locomoción, teletransportación, agarre de objetos 3D e interfaces espaciales superpuestas (domOverlay).
+-  **4.4. Telemetría y Depuración Remota sin Cables en Modo Inmersivo:**
+  - Limitaciones de consolas DOM flotantes (Eruda) al ingresar a sesiones inmersivas (immersive-vr) y transición hacia canales de diagnóstico remoto.
+  - Técnicas de interceptación de consola en JavaScript (Monkey Patching) para capturar registros y errores no controlados dentro del visor.
+  - Implementación de canales de telemetría remota con algoritmos de control de frecuencia (Throttling) para monitorear coordenadas, eventos y rendimiento en tiempo real sin degradar la tasa de cuadros por segundo (90–120 FPS).
+-  **Unidad 5: Sincronización en Tiempo Real, Optimización y Proyecto Final**
+  - **Objetivo:** Escalar aplicaciones inmersivas hacia entornos colaborativos multiusuario de baja latencia y consolidar el aprendizaje en un proyecto funcional desplegado en el laboratorio.
+  - 5.1. **Comunicación Bidireccional con WebSockets:** Extensión del servidor Python mediante endpoints WebSocket y Custom Hooks en React para gestionar presencia compartida, estados sincronizados y salas colaborativas en la red local.
+  - 5.2. **Optimización de Rendimiento y Pruebas de Carga en Red:** Control de conteo de polígonos, reducción de llamadas de dibujado (draw calls), optimización de texturas y medición de latencia Wi-Fi en sesiones concurrentes.
+  - 5.3. **Proyecto Integrador Final (Demostración XR):** Desarrollo, despliegue en producción local y defensa técnica de una aplicación web 3D/WebXR colaborativa en tiempo real.
+
+
+
